@@ -1,24 +1,28 @@
 # Python for AI and ML
 
-প্রতিদিন এখানে ১০টা করে idea share করা হবে।
+I share 10 posts here every day.
 
-Python, Artificial Intelligence আর Machine Learning related বিভিন্ন রকম
-idea, code implementation আর নতুন নতুন জিনিস এখানে share করবো —
-basic থেকে শুরু করে ধীরে ধীরে advanced পর্যন্ত।
+Different ideas and coding concepts of Python, Artificial Intelligence and
+Machine Learning — shared in this repo from basic to advanced level.
+I am learning through this process, and I share my feelings and my progress
+along the way.
 
-## Topics
+## Roadmap
 
-- Python fundamentals for AI
-- Maths for Machine Learning
-- NumPy & Pandas
-- Data visualisation
-- Machine Learning algorithms
-- ML pipelines
-- Deep Learning — CNN, RNN and more
-- AI applications and new technology
+| Phase | Days | Focus |
+|---|---|---|
+| 1. Python fundamentals for AI | 1–7 | Data types, functions, loops, OOP, file handling |
+| 2. Maths for ML | 8–14 | Vectors, matrices, probability, statistics |
+| 3. NumPy & Pandas | 15–25 | Arrays, DataFrames, data cleaning, EDA |
+| 4. Visualisation | 26–30 | Matplotlib charts and insights |
+| 5. ML basics | 31–45 | Regression, classification, clustering, evaluation |
+| 6. ML pipelines | 46–55 | Preprocessing, train/test split, cross-validation, tuning |
+| 7. Deep learning | 56–70 | Neurons, backpropagation, CNN, RNN, transformers basics |
+| 8. AI applications & news | 71+ | NLP, recommendation, chatbots, new AI technology |
 
 ## Progress
 
-- **Day 01** — AI data types, dataset average, model config, prediction
-  function, training loop, threshold classifier, feature scaling,
-  perceptron, data cleaning, mini ML pipeline
+### Day 01
+AI data types, dataset average, model config, prediction function,
+training loop, threshold classifier, feature scaling, perceptron,
+data cleaning, mini ML pipeline.

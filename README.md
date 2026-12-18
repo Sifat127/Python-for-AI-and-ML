@@ -5,11 +5,20 @@ from very basic fundamentals to advanced concepts, one day at a time.
 
 ## How it works
 
-- Every day: **10 new Python programs**
-- Each file starts with a **question** and a short **answer/explanation**,
-  followed by runnable code with comments
+- Every day: **minimum 10 new code shares**, pushed one by one at random
+  times (not all at once)
+- Not just question-answer: this repo shares many kinds of AI/ML knowledge
+  through code — new code ideas, unique implementations, new technologies,
+  AI news, ML pipelines, deep learning (CNN, RNN, …) and more
+- Each day's folder is organised like this:
+  - `question_solving.py` — that day's question-answer / problem-solving
+    codes together in one file
+  - `ai_news_and_ideas.md` — AI news, new technology and unique ideas,
+    explained with small code snippets
+  - Standalone implementation files (e.g. `cnn_from_scratch.py`,
+    `rnn_text_generator.py`, `ml_pipeline.py`) for bigger topics
 - Difficulty grows gradually: basics → NumPy/Pandas → data visualisation →
-  ML algorithms → ML pipelines → deep learning ideas → AI applications
+  ML algorithms → ML pipelines → deep learning → AI applications
 
 ## Roadmap
 
@@ -21,8 +30,8 @@ from very basic fundamentals to advanced concepts, one day at a time.
 | 4. Visualisation | 26–30 | Matplotlib charts and insights |
 | 5. ML basics | 31–45 | Regression, classification, clustering, evaluation |
 | 6. ML pipelines | 46–55 | Preprocessing, train/test split, cross-validation, tuning |
-| 7. Deep learning ideas | 56–70 | Neurons, activation, backpropagation, simple networks |
-| 8. AI applications | 71+ | NLP basics, recommendation, chatbots, magical mini-projects |
+| 7. Deep learning | 56–70 | Neurons, backpropagation, CNN, RNN, transformers basics |
+| 8. AI applications & news | 71+ | NLP, recommendation, chatbots, new AI tech, magical mini-projects |
 
 ## Progress
 

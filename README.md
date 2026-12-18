@@ -26,3 +26,8 @@ along the way.
 AI data types, dataset average, model config, prediction function,
 training loop, threshold classifier, feature scaling, perceptron,
 data cleaning, mini ML pipeline.
+
+### Day 02
+Text preprocessing, list comprehensions, tuples & sets, decision
+rules, while-loop convergence, function parameters, lambda sorting,
+zip/enumerate, safe data loading, Dataset class.

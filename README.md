@@ -1,14 +1,14 @@
 # Python for AI and ML
 
-Daily Python practice for Artificial Intelligence and Machine Learning —
-from very basic fundamentals to advanced concepts, one day at a time.
+Hi, I'm Sifat. This is my personal notebook for learning Artificial
+Intelligence and Machine Learning with Python — from very basic fundamentals
+to advanced concepts, one day at a time. I sit with this repo regularly,
+try new things in code, and keep sharing what I learn.
 
-## How it works
+## What you'll find here
 
-- Every day: **minimum 10 new code shares**, pushed one by one at random
-  times (not all at once)
-- Not just question-answer: this repo shares many kinds of AI/ML knowledge
-  through code — new code ideas, unique implementations, new technologies,
+- Not just question-answer: I share many kinds of AI/ML knowledge through
+  code — new code ideas, unique implementations, new technologies,
   AI news, ML pipelines, deep learning (CNN, RNN, …) and more
 - Each day's folder is organised like this:
   - `question_solving.py` — that day's question-answer / problem-solving

@@ -23,3 +23,22 @@ print("Word counts:", word_counts)
 most_common = max(word_counts, key=word_counts.get)
 print("Most common word:", most_common, word_counts[most_common], "times")
 
+# ---------------------------------------------------------------------
+# Question 2: How is a matrix stored in Python, and how do we transpose it?
+# Answer: A matrix is a list of lists (rows). Transposing swaps rows and
+# columns. Images, datasets and weight matrices are all matrices, so this
+# small operation sits inside almost every ML model.
+# ---------------------------------------------------------------------
+
+matrix = [
+    [1, 2, 3],      # row 1
+    [4, 5, 6],      # row 2
+]
+# zip(*matrix) pairs up the first items of every row, then the second
+# items, and so on - that is exactly the transpose
+transposed = [list(row) for row in zip(*matrix)]
+
+print("Original matrix:", matrix)
+print("Transposed matrix:", transposed)
+print("Shape changed from 2x3 to", len(transposed), "x", len(transposed[0]))
+

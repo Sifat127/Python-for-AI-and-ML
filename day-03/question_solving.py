@@ -58,3 +58,37 @@ samples = list(range(1, 11))          # pretend these are 10 training samples
 for batch_number, batch in enumerate(batch_generator(samples, 3), start=1):
     print(f"Batch {batch_number}: {batch}")
 
+# ---------------------------------------------------------------------
+# Question 4: How does inheritance help organise different ML models?
+# Answer: A base class holds what every model shares (a name, a predict
+# method), and each specific model inherits it and adds its own logic.
+# Libraries like scikit-learn are built exactly this way.
+# ---------------------------------------------------------------------
+
+class BaseModel:
+    """Common behaviour shared by every model I build."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def predict(self, x):
+        raise NotImplementedError("Each model must define predict()")
+
+    def describe(self):
+        return f"I am a {self.name} model"
+
+class LinearModel(BaseModel):
+    """Predicts y = weight * x + bias, the simplest ML model."""
+
+    def __init__(self, weight, bias):
+        super().__init__("linear")    # reuse the base class setup
+        self.weight = weight
+        self.bias = bias
+
+    def predict(self, x):
+        return self.weight * x + self.bias
+
+model = LinearModel(weight=2, bias=1)
+print(model.describe())
+print("Prediction for x=5:", model.predict(5))
+

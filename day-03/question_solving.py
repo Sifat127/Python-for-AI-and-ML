@@ -92,3 +92,23 @@ model = LinearModel(weight=2, bias=1)
 print(model.describe())
 print("Prediction for x=5:", model.predict(5))
 
+# ---------------------------------------------------------------------
+# Question 5: How do we save model predictions to a CSV file?
+# Answer: Use the csv module to write rows of (input, prediction).
+# Saving predictions lets us inspect mistakes later and share results.
+# ---------------------------------------------------------------------
+
+import csv
+import io
+
+predictions = [(5, 11), (10, 21), (15, 31)]   # (input, predicted output)
+
+# io.StringIO behaves like a file in memory, so this example runs
+# anywhere without creating files on disk
+buffer = io.StringIO()
+writer = csv.writer(buffer)
+writer.writerow(["input", "prediction"])      # header row first
+writer.writerows(predictions)                 # then one row per prediction
+
+print("Predictions as CSV:")
+print(buffer.getvalue())

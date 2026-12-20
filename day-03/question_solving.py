@@ -42,3 +42,19 @@ print("Original matrix:", matrix)
 print("Transposed matrix:", transposed)
 print("Shape changed from 2x3 to", len(transposed), "x", len(transposed[0]))
 
+# ---------------------------------------------------------------------
+# Question 3: How do generators help when a dataset is too big for memory?
+# Answer: A generator yields one batch at a time instead of building the
+# whole list. Training loops use this idea to feed data batch by batch.
+# ---------------------------------------------------------------------
+
+def batch_generator(data, batch_size):
+    """Yield the data in small batches, one batch at a time."""
+    for start in range(0, len(data), batch_size):
+        # Slice out one batch; the rest stays untouched until asked for
+        yield data[start:start + batch_size]
+
+samples = list(range(1, 11))          # pretend these are 10 training samples
+for batch_number, batch in enumerate(batch_generator(samples, 3), start=1):
+    print(f"Batch {batch_number}: {batch}")
+

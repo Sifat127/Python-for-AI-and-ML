@@ -31,3 +31,9 @@ data cleaning, mini ML pipeline.
 Text preprocessing, list comprehensions, tuples & sets, decision
 rules, while-loop convergence, function parameters, lambda sorting,
 zip/enumerate, safe data loading, Dataset class.
+
+### Day 03
+Word frequency counting, matrix transpose, batch generators, model
+inheritance, saving predictions to CSV, small on-device AI models,
+mixture of experts, Markov text generator, gradient descent, KNN
+classifier.

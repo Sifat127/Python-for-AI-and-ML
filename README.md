@@ -37,3 +37,8 @@ Word frequency counting, matrix transpose, batch generators, model
 inheritance, saving predictions to CSV, small on-device AI models,
 mixture of experts, Markov text generator, gradient descent, KNN
 classifier.
+
+### Day 04
+Recursion, decorators, regular expressions, JSON, random seeds and
+train/test split, open-weight models, specialist models, naive Bayes
+spam filter, k-means clustering, linear regression.

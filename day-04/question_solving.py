@@ -89,3 +89,30 @@ print("Masked text:", masked)
 # Pull every number out of the text as a feature
 numbers = re.findall(r"\d+", review)
 print("Numbers in text:", numbers)
+
+# ---------------------------------------------------------------------
+# Question 4: Why is JSON everywhere in AI, and how do I use it?
+# Answer: APIs, model configs and datasets often speak JSON. Python's
+# json module converts between JSON text and dictionaries, so I can
+# save my experiment settings and load them back exactly.
+# ---------------------------------------------------------------------
+
+import json
+
+# A small experiment config, like the ones real ML projects keep
+config = {
+    "model": "knn",
+    "k": 3,
+    "features": ["age", "income", "score"],
+    "train_ratio": 0.8,
+}
+
+# dumps() turns the dictionary into JSON text (indent = pretty print)
+config_text = json.dumps(config, indent=2)
+print("Config as JSON:")
+print(config_text)
+
+# loads() parses JSON text back into a Python dictionary
+loaded = json.loads(config_text)
+print("Loaded model name:", loaded["model"], "| k =", loaded["k"])
+print("Same as original?", loaded == config)

@@ -65,3 +65,27 @@ def train_dummy_model(epochs):
 
 final_loss = train_dummy_model(1000)
 print("Final loss:", round(final_loss, 6))
+
+# ---------------------------------------------------------------------
+# Question 3: How do regular expressions clean messy text data?
+# Answer: The re module finds patterns in text. Before training a
+# model on reviews or messages, we often pull out numbers, remove
+# links, or mask emails and phone numbers for privacy.
+# ---------------------------------------------------------------------
+
+import re
+
+review = "Contact me at sifat@example.com or 01712345678, price was 450 taka!"
+
+# Find all email addresses with a simple pattern
+emails = re.findall(r"[\w.]+@[\w.]+\.\w+", review)
+print("Emails found:", emails)
+
+# Mask phone numbers (11 digits starting with 01) before sharing data
+masked = re.sub(r"01\d{9}", "[PHONE]", review)
+masked = re.sub(r"[\w.]+@[\w.]+\.\w+", "[EMAIL]", masked)
+print("Masked text:", masked)
+
+# Pull every number out of the text as a feature
+numbers = re.findall(r"\d+", review)
+print("Numbers in text:", numbers)

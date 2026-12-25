@@ -34,3 +34,42 @@ for name, active in models.items():
 ```
 
 Source: https://blog.lightchain.ai/blog-details/new-open-weight-models-december-2026
+
+## Specialist models: one small model per job
+
+The other trend I read about is specialist open models: IBM's Granite
+Docling V2 converts documents, Cohere's Transcribe 2 turns speech
+into text, and small chat models like Nanbeige4.3-3B run on a laptop
+with 8 GB of memory. Most use Apache 2.0 or MIT licences.
+
+This changed how I think about building an AI app. Instead of one
+giant model doing everything, I can chain small specialists: speech
+to text, then document understanding, then a small chat model to
+answer. Each step is cheap, private and easy to replace.
+
+```python
+# A tiny pipeline of specialists, each doing one job well.
+# In a real app each function would call a different small model.
+def transcribe(audio_name):
+    return "the meeting starts at ten"          # speech -> text
+
+def extract_tasks(text):
+    return [f"Reminder: {text}"] if "starts" in text else []
+
+def summarise(tasks):
+    return "You have " + str(len(tasks)) + " task(s) today."
+
+text = transcribe("meeting.mp3")
+tasks = extract_tasks(text)
+print(summarise(tasks), tasks)
+```
+
+Source: https://genailearning.school/t/the-best-new-open-source-ai-models-on-hugging-face-this-month-december-2026/561
+
+## My feeling today
+
+Day 04 made me feel the field is opening up: strong models are being
+shared openly, and small specialists mean a student with a normal
+laptop can still build real AI features. My Python basics —
+recursion, decorators, regex, JSON, seeds — are exactly the glue
+that connects those models together.

@@ -33,3 +33,35 @@ def factorial(n):
 print("5! =", factorial(5))
 # My feeling: recursion felt confusing at first, but thinking in terms
 # of "base case + smaller problem" made it click for me.
+
+# ---------------------------------------------------------------------
+# Question 2: What is a decorator, and how can it time my training?
+# Answer: A decorator wraps a function with extra behaviour without
+# changing the function itself. Timing, logging and retrying are
+# perfect jobs for decorators in ML experiments.
+# ---------------------------------------------------------------------
+
+import time
+from functools import wraps
+
+def timer(func):
+    """Print how long the wrapped function takes to run."""
+    @wraps(func)                       # keep the original name/docs
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()    # high-resolution clock
+        result = func(*args, **kwargs)
+        elapsed = time.perf_counter() - start
+        print(f"{func.__name__} took {elapsed:.4f} seconds")
+        return result
+    return wrapper
+
+@timer                                 # this line applies the decorator
+def train_dummy_model(epochs):
+    """Pretend to train: just loop and accumulate a fake loss."""
+    loss = 1.0
+    for _ in range(epochs):
+        loss *= 0.99                   # loss slowly goes down
+    return loss
+
+final_loss = train_dummy_model(1000)
+print("Final loss:", round(final_loss, 6))

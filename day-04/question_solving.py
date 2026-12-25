@@ -116,3 +116,28 @@ print(config_text)
 loaded = json.loads(config_text)
 print("Loaded model name:", loaded["model"], "| k =", loaded["k"])
 print("Same as original?", loaded == config)
+
+# ---------------------------------------------------------------------
+# Question 5: Why do ML people set a random seed, and how do I split
+# data into train and test sets by hand?
+# Answer: Shuffling uses randomness. A fixed seed makes the shuffle
+# repeatable, so my experiment gives the same result every run and
+# I can honestly compare two models on the same split.
+# ---------------------------------------------------------------------
+
+import random
+
+data = list(range(1, 21))              # pretend these are 20 samples
+
+random.seed(42)                        # the famous seed: same shuffle always
+shuffled = data[:]                     # copy first, keep the original safe
+random.shuffle(shuffled)
+
+split_point = int(len(shuffled) * 0.8)  # 80% train, 20% test
+train_set = shuffled[:split_point]
+test_set = shuffled[split_point:]
+
+print("Train set:", train_set)
+print("Test set:", test_set)
+print("Sizes:", len(train_set), "train /", len(test_set), "test")
+# Run this file twice: the split is identical, thanks to the seed.

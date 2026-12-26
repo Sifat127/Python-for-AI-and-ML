@@ -69,3 +69,37 @@ print("Learning rate of B:", config_b.learning_rate)
 # Two configs with the same values compare as equal - handy in tests
 print("A equals a copy of A?", config_a == ModelConfig(
     features=["study_hours", "sleep_hours"]))
+
+# ---------------------------------------------------------------------
+# Question 3: How do I try every combination of hyperparameters?
+# Answer: itertools.product gives me every combination of values from
+# several lists. That is exactly a grid search: try each combination,
+# keep the one with the best score.
+# ---------------------------------------------------------------------
+
+from itertools import product
+
+# The settings I want to search over
+learning_rates = [0.1, 0.01, 0.001]
+max_depths = [2, 4, 6]
+
+# A pretend scoring rule so this example runs anywhere:
+# the best pair here is learning_rate 0.01 with depth 4.
+def fake_score(learning_rate, max_depth):
+    return 1.0 - abs(learning_rate - 0.01) * 2 - abs(max_depth - 4) * 0.05
+
+
+best_pair = None
+best_score = -1.0
+
+# product() walks through all 3 x 3 = 9 combinations for me
+for lr, depth in product(learning_rates, max_depths):
+    score = fake_score(lr, depth)
+    print(f"lr={lr:<6} depth={depth}  score={score:.3f}")
+    if score > best_score:
+        best_score = score
+        best_pair = (lr, depth)
+
+print("Best combination:", best_pair, "with score", round(best_score, 3))
+# My feeling: grid search sounded advanced, but it is really just
+# "try every combination and remember the best" - product does the loop.

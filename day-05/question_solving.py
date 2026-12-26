@@ -103,3 +103,34 @@ for lr, depth in product(learning_rates, max_depths):
 print("Best combination:", best_pair, "with score", round(best_score, 3))
 # My feeling: grid search sounded advanced, but it is really just
 # "try every combination and remember the best" - product does the loop.
+
+# ---------------------------------------------------------------------
+# Question 4: Why use logging instead of print in training code?
+# Answer: print is fine for quick checks, but logging gives every
+# message a level (INFO, WARNING, ERROR) and a time. When a long
+# training run goes wrong at 2 AM, the log tells me where and when.
+# ---------------------------------------------------------------------
+
+import logging
+
+# One setup line: show the time, the level and the message
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)s  %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("training")
+
+# Normal progress goes to INFO
+logger.info("Loading dataset: 1200 rows")
+logger.info("Epoch 1 finished, loss = 0.693")
+
+# Something odd but not fatal goes to WARNING
+logger.warning("12 rows had missing values and were skipped")
+
+# A real problem goes to ERROR, so it stands out in a long log
+logger.error("Checkpoint folder is full - could not save the model")
+
+# The nice part: later I can raise the level to WARNING and the INFO
+# messages disappear without deleting a single line of code.
+print("Logging demo done - compare the lines above with plain print.")

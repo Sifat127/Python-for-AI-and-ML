@@ -35,3 +35,37 @@ print("Backup name idea:", train_file.with_suffix(".json"))
 
 # My feeling: pathlib removed a whole class of silly path mistakes
 # from my code. It reads like the folder structure I picture.
+
+# ---------------------------------------------------------------------
+# Question 2: What is a dataclass, and why use it for model settings?
+# Answer: A dataclass is a class where Python writes the boring parts
+# (__init__ and __repr__) for me. My experiment settings become one
+# clear object with named fields and sensible defaults, instead of a
+# loose dictionary where a typo fails silently.
+# ---------------------------------------------------------------------
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class ModelConfig:
+    """Settings for one training run, with defaults I can override."""
+
+    model_name: str = "decision_tree"
+    max_depth: int = 4
+    learning_rate: float = 0.01
+    features: list = field(default_factory=list)  # safe mutable default
+
+
+# Use all the defaults
+config_a = ModelConfig(features=["study_hours", "sleep_hours"])
+print("Config A:", config_a)
+
+# Change only what this experiment needs
+config_b = ModelConfig(model_name="logistic_regression", learning_rate=0.05)
+print("Config B:", config_b)
+print("Learning rate of B:", config_b.learning_rate)
+
+# Two configs with the same values compare as equal - handy in tests
+print("A equals a copy of A?", config_a == ModelConfig(
+    features=["study_hours", "sleep_hours"]))
